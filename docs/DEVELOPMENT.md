@@ -111,3 +111,19 @@ GitHubのファイル画面の鉛筆ボタンでも編集できますが、動�
 
 初期のcredentialsと秘密鍵は共有していません。将来必要になったら
 `docker compose run --rm web bin/rails credentials:edit` で作成し、鍵は安全に管理してください。
+
+## GitHub Actionsの有効化（任意）
+
+このPRを作成したGitHub連携にはワークフローの作成権限がないため、
+CI設定は `docs/ci.yml.example` にサンプルとして置いています。自動CIは未設定です。
+有効化する場合は、権限のあるご自身のローカル環境で次を実行し、別PRにしてください。
+
+```bash
+mkdir -p .github/workflows
+cp docs/ci.yml.example .github/workflows/ci.yml
+git add .github/workflows/ci.yml
+git commit -m "GitHub Actionsでテストと静的検査を実行"
+git push
+```
+
+自動CIを有効化するまでは、本書のテスト・静的検査を手動で実行してください。
