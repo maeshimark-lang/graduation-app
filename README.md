@@ -259,3 +259,11 @@ https://www.figma.com/design/JAAfa6dG20BecdL0whGLYh/%E3%83%88%E3%83%AC%E8%BE%9E%
 
 # ER図
 https://gyazo.com/35dc1f49d92eb87666504fc2d72ab106
+
+## Rails版の開発環境
+
+- Ruby on Rails / PostgreSQL / Tailwind CSS / ERB + Hotwire
+- [ローカル環境構築・VS Codeでの編集手順](docs/DEVELOPMENT.md)
+- [Renderへのデプロイ手順](docs/DEPLOYMENT.md)
+
+現在は環境構築とトップページまでです。種目検索・今日のメニュー・認証は今後の開発対象です。
