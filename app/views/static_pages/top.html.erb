@@ -1,0 +1,37 @@
+<header class="border-b border-white/15">
+  <nav class="mx-auto flex min-h-20 max-w-6xl items-center justify-between gap-4 px-6" aria-label="メインナビゲーション">
+    <%= link_to "トレ辞書", root_path, class: "inline-flex min-h-11 items-center text-xl font-black focus-visible:outline-2 focus-visible:outline-lime-300" %>
+    <%= link_to "トレ辞書とは", "#about", class: "inline-flex min-h-11 items-center text-sm font-bold text-zinc-300 hover:text-lime-300 focus-visible:outline-2 focus-visible:outline-lime-300" %>
+  </nav>
+</header>
+
+<main>
+  <section class="mx-auto max-w-6xl px-6 py-24 md:py-36" aria-labelledby="hero-title">
+    <p class="text-xs font-bold tracking-widest text-lime-300">TRAINING KNOWLEDGE BASE</p>
+    <h1 id="hero-title" class="mt-8 text-5xl font-black leading-tight tracking-tight md:text-7xl">
+      鍛えるを、<br>理解する。
+    </h1>
+    <p class="mt-8 max-w-2xl text-base leading-8 text-zinc-300">
+      そのトレーニングが、どの筋肉に、どう効くのか。<br class="hidden md:block">
+      理由に納得して、今日のメニューを選ぼう。
+    </p>
+    <div class="mt-10 border-l-2 border-lime-300 pl-5">
+      <p class="text-sm leading-7 text-zinc-300">Rails版は開発準備中です。種目検索・今日のメニュー機能を順次実装します。</p>
+    </div>
+  </section>
+  <section id="about" class="scroll-mt-6 border-y border-white/15 bg-zinc-900 px-6 py-16" aria-labelledby="about-title">
+    <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
+      <div>
+        <p class="text-xs font-bold tracking-widest text-lime-300">ABOUT TOREJISHO</p>
+        <h2 id="about-title" class="mt-4 text-3xl font-black">トレ辞書とは</h2>
+      </div>
+      <p class="text-base leading-8 text-zinc-300">
+        仕事後の限られた時間に「今日は何をやろうか」と迷う方のためのエクササイズ辞典です。
+        効く部位やおすすめの理由を知り、納得して種目を選べるサービスを目指しています。
+      </p>
+    </div>
+  </section>
+</main>
+<footer class="mx-auto max-w-6xl px-6 py-8 text-sm text-zinc-300">
+  <p>トレ辞書 — 知れば、トレーニングはもっと面白い。</p>
+</footer>
