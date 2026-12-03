@@ -1,23 +1,44 @@
-<header class="border-b border-white/15">
-  <nav class="mx-auto flex min-h-20 max-w-6xl items-center justify-between gap-4 px-6" aria-label="メインナビゲーション">
-    <%= link_to "トレ辞書", root_path, class: "inline-flex min-h-11 items-center text-xl font-black focus-visible:outline-2 focus-visible:outline-lime-300" %>
-    <%= link_to "トレ辞書とは", "#about", class: "inline-flex min-h-11 items-center text-sm font-bold text-zinc-300 hover:text-lime-300 focus-visible:outline-2 focus-visible:outline-lime-300" %>
+<header class="border-b border-white/15 bg-zinc-950">
+  <nav class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4 md:px-10" aria-label="メインナビゲーション">
+    <%= link_to root_path, class: "inline-flex min-h-11 items-center gap-3 whitespace-nowrap text-2xl font-black focus-visible:outline-2 focus-visible:outline-lime-300", aria: { label: "トレ辞書 ホーム" } do %>
+      <span class="flex h-11 w-11 shrink-0 -skew-x-6 items-center justify-center bg-lime-300 text-xl text-zinc-950" aria-hidden="true">ト</span>
+      <span>トレ辞書</span>
+    <% end %>
+    <div class="flex w-full flex-wrap items-center gap-x-5 md:w-auto md:gap-x-8">
+      <% [ ["種目を探す", "dictionary", "search"], ["トレ辞書とは", "about", "info"], ["保存済み", "saved", "bookmark"] ].each do |label, target, icon| %>
+        <%= link_to "##{target}", class: "inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-sm font-bold text-zinc-100 transition hover:text-lime-300 focus-visible:outline-2 focus-visible:outline-lime-300" do %>
+          <%= render "nav_icon", icon: icon %>
+          <span><%= label %></span>
+        <% end %>
+      <% end %>
+    </div>
   </nav>
 </header>
 
 <main>
-  <section class="mx-auto max-w-6xl px-6 py-24 md:py-36" aria-labelledby="hero-title">
-    <p class="text-xs font-bold tracking-widest text-lime-300">TRAINING KNOWLEDGE BASE</p>
-    <h1 id="hero-title" class="mt-8 text-5xl font-black leading-tight tracking-tight md:text-7xl">
-      鍛えるを、<br>理解する。
-    </h1>
-    <p class="mt-8 max-w-2xl text-base leading-8 text-zinc-300">
-      そのトレーニングが、どの筋肉に、どう効くのか。<br class="hidden md:block">
-      理由に納得して、今日のメニューを選ぼう。
-    </p>
-    <div class="mt-10 border-l-2 border-lime-300 pl-5">
-      <p class="text-sm leading-7 text-zinc-300">Rails版は開発準備中です。種目検索・今日のメニュー機能を順次実装します。</p>
+  <section class="relative isolate overflow-hidden border-b border-white/10 bg-zinc-950" aria-labelledby="hero-title">
+    <img src="/images/training-hero.jpg" alt="" width="1800" height="1200" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center] grayscale" aria-hidden="true">
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,11,.97)_0%,rgba(9,9,11,.78)_40%,rgba(9,9,11,.3)_100%),linear-gradient(0deg,#09090b_0%,transparent_45%)]" aria-hidden="true"></div>
+    <div class="mx-auto flex min-h-[620px] max-w-7xl items-end px-5 pb-16 pt-32 md:min-h-[700px] md:items-center md:px-10 md:py-24">
+      <div class="min-w-0">
+        <p class="mb-8 flex items-center gap-4 text-xs font-bold tracking-[.2em] text-lime-300">
+          <span class="h-px w-10 shrink-0 bg-lime-300" aria-hidden="true"></span>TRAINING KNOWLEDGE BASE
+        </p>
+        <h1 id="hero-title" class="text-[clamp(3.4rem,9.5vw,8rem)] font-black leading-[.95] tracking-[-.07em]">
+          鍛えるを、<br><span class="text-transparent [-webkit-text-stroke:1.5px_#f4f4f5]">理解する。</span>
+        </h1>
+        <p class="mt-10 max-w-xl text-base font-bold leading-8 text-zinc-100">
+          そのトレーニングが、どの筋肉に、どう効くのか。<br class="hidden md:block">
+          正しい知識が、身体をもっと強くする。
+        </p>
+        <%= link_to "種目を探す →", "#dictionary", class: "mt-8 inline-flex min-h-12 items-center bg-lime-300 px-7 py-3 text-sm font-black text-zinc-950 hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300" %>
+      </div>
     </div>
+  </section>
+  <section id="dictionary" class="mx-auto max-w-7xl scroll-mt-6 px-5 py-16 md:px-10" aria-labelledby="dictionary-title">
+    <p class="text-xs font-bold tracking-widest text-lime-300">EXERCISE DICTIONARY</p>
+    <h2 id="dictionary-title" class="mt-4 text-3xl font-black">種目を探す</h2>
+    <p class="mt-6 text-base leading-8 text-zinc-300">種目一覧・検索機能は準備中です。胸・背中・脚の種目を順次追加します。</p>
   </section>
   <section id="about" class="scroll-mt-6 border-y border-white/15 bg-zinc-900 px-6 py-16" aria-labelledby="about-title">
     <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
@@ -30,6 +51,11 @@
         効く部位やおすすめの理由を知り、納得して種目を選べるサービスを目指しています。
       </p>
     </div>
+  </section>
+  <section id="saved" class="mx-auto max-w-7xl scroll-mt-6 px-5 py-16 md:px-10" aria-labelledby="saved-title">
+    <h2 id="saved-title" class="flex items-center gap-3 text-3xl font-black"><%= render "nav_icon", icon: "bookmark" %>保存済み</h2>
+    <p class="mt-6 text-base leading-8 text-zinc-300">Rails版の保存機能は準備中です。現在、種目の保存や試作版の保存データの表示はできません。</p>
+    <%= link_to "種目を探すへ戻る →", "#dictionary", class: "mt-4 inline-flex min-h-11 items-center text-sm font-bold text-lime-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-lime-300" %>
   </section>
 </main>
 <footer class="mx-auto max-w-6xl px-6 py-8 text-sm text-zinc-300">

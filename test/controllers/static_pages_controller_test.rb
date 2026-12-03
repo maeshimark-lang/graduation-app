@@ -10,6 +10,17 @@ class StaticPagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href='#about']", text: "トレ辞書とは"
   end
 
+  test "hero photo and navigation targets render" do
+    get root_url
+    assert_response :success
+    assert_select "img[src='/images/training-hero.jpg'][fetchpriority='high']"
+    %w[dictionary about saved].each do |target|
+      assert_select "nav a[href='##{target}'] svg"
+      assert_select "section##{target}"
+    end
+    assert_select "section#saved", text: /保存機能は準備中/
+  end
+
   test "health endpoint responds successfully" do
     get rails_health_check_url
     assert_response :success
