@@ -38,7 +38,14 @@
   <section id="dictionary" class="mx-auto max-w-7xl scroll-mt-6 px-5 py-16 md:px-10" aria-labelledby="dictionary-title">
     <p class="text-xs font-bold tracking-widest text-lime-300">EXERCISE DICTIONARY</p>
     <h2 id="dictionary-title" class="mt-4 text-3xl font-black">種目を探す</h2>
-    <p class="mt-6 text-base leading-8 text-zinc-300">種目一覧・検索機能は準備中です。胸・背中・脚の種目を順次追加します。</p>
+    <% if @exercises.empty? %>
+      <p class="mt-6 text-zinc-300">種目データがまだ登録されていません。</p>
+    <% else %>
+      <p class="mt-6 text-zinc-300">種目を開くと、効く部位・動作・運動学・期待できる効果を確認できます。初めは軽い負荷で練習し、痛みが出たら中止してください。</p>
+      <ul class="mt-6 grid gap-4 md:grid-cols-2">
+        <%= render partial: "exercise", collection: @exercises %>
+      </ul>
+    <% end %>
   </section>
   <section id="about" class="scroll-mt-6 border-y border-white/15 bg-zinc-900 px-6 py-16" aria-labelledby="about-title">
     <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
@@ -54,7 +61,22 @@
   </section>
   <section id="saved" class="mx-auto max-w-7xl scroll-mt-6 px-5 py-16 md:px-10" aria-labelledby="saved-title">
     <h2 id="saved-title" class="flex items-center gap-3 text-3xl font-black"><%= render "nav_icon", icon: "bookmark" %>保存済み</h2>
-    <p class="mt-6 text-base leading-8 text-zinc-300">Rails版の保存機能は準備中です。現在、種目の保存や試作版の保存データの表示はできません。</p>
+    <% if notice.present? %>
+      <p role="status" class="mt-4 text-sm font-bold text-lime-300"><%= notice %></p>
+    <% end %>
+    <p class="mt-6 text-sm leading-7 text-zinc-300">保存内容はこのブラウザで再読み込みしても残ります。別端末には同期されず、Cookieを削除すると元の一覧にはアクセスできなくなります。</p>
+    <% if @saved_exercises.any? %>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <% @saved_exercises.each do |saved| %>
+          <li class="border border-white/15 bg-zinc-900 p-5">
+            <%= link_to saved.exercise.name, "#exercise-#{saved.exercise.id}", class: "inline-flex min-h-11 items-center font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-lime-300" %>
+            <%= render "bookmark_button", exercise: saved.exercise, saved: true %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="mt-4 text-zinc-300">まだ保存された種目はありません。「種目を探す」から気になる種目を保存できます。</p>
+    <% end %>
     <%= link_to "種目を探すへ戻る →", "#dictionary", class: "mt-4 inline-flex min-h-11 items-center text-sm font-bold text-lime-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-lime-300" %>
   </section>
 </main>
