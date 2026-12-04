@@ -127,3 +127,13 @@ git push
 ```
 
 自動CIを有効化するまでは、本書のテスト・静的検査を手動で実行してください。
+
+## 種目・保存済み一覧を使う
+
+既存の開発DBを更新します。DBを消す必要はありません。
+
+```bash
+docker compose run --rm web bin/rails db:migrate db:seed
+```
+
+`db:seed` は既存の保存を消さず、6種目を同じ識別子で更新します。解説の元データは `db/data/exercises.yml` です。保存済み種目はPostgreSQLに保存され、RailsのセッションCookieでブラウザごとに分離します。別端末との同期や既存のFigma試作からの移行はありません。Cookieを削除すると以前の一覧にはアクセスできません。
