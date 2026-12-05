@@ -1,5 +1,9 @@
-<%= button_to saved ? "保存を解除" : "保存する",
-              exercise_saved_exercise_path(exercise),
-              method: saved ? :delete : :post,
-              class: "mt-3 inline-flex min-h-11 items-center border border-lime-300 px-4 py-2 text-sm font-bold text-lime-300 hover:bg-lime-300 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300",
-              aria: { label: "#{exercise.name}を#{saved ? '保存解除' : '保存'}" } %>
+<% if current_user %>
+  <%= button_to saved ? "保存を解除" : "保存する",
+                exercise_bookmark_path(exercise),
+                method: saved ? :delete : :post,
+                class: "mt-3 inline-flex min-h-11 items-center border border-lime-300 px-4 py-2 text-sm font-bold text-lime-300 hover:bg-lime-300 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300",
+                aria: { label: "#{exercise.name}を#{saved ? '保存解除' : '保存'}" } %>
+<% else %>
+  <%= link_to "ログインして保存", login_path, class: "mt-3 inline-flex min-h-11 items-center text-sm font-bold text-lime-300 underline focus-visible:outline-2" %>
+<% end %>

@@ -1,19 +1,6 @@
-<li id="exercise-<%= exercise.id %>" class="min-w-0 scroll-mt-6 border border-white/15 bg-zinc-900 p-5">
-  <p class="text-sm font-bold text-lime-300"><%= exercise.category %></p>
-  <details>
-    <summary class="min-h-11 cursor-pointer py-2 text-xl font-black focus-visible:outline-2 focus-visible:outline-lime-300">
-      <%= exercise.name %>
-    </summary>
-    <% exercise.guide.each do |heading, entries| %>
-      <div class="mt-4">
-        <h3 class="font-bold"><%= heading %></h3>
-        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-300">
-          <% entries.each do |entry| %>
-            <li><%= entry %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
-  </details>
+<li class="min-w-0 border border-white/15 bg-zinc-900 p-5">
+  <p class="text-sm font-bold text-lime-300"><%= exercise.category %> / <%= exercise.difficulty %></p>
+  <h3 class="mt-2 text-xl font-black"><%= link_to exercise.name, exercise_path(exercise), class: "inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2" %></h3>
+  <p class="mt-2 text-sm text-zinc-300"><%= exercise.guide.assoc("効く部位")&.last&.first %></p>
   <%= render "bookmark_button", exercise: exercise, saved: @saved_ids.include?(exercise.id) %>
 </li>
