@@ -1,0 +1,11 @@
+<main class="mx-auto max-w-md px-5 py-12">
+  <%= link_to "← ログインへ", login_path, class: "inline-flex min-h-11 items-center text-lime-300 underline focus-visible:outline-2" %>
+  <h1 class="my-6 text-3xl font-black">アカウント登録</h1>
+  <% if @user.errors.any? %>
+    <p role="alert" class="mb-4 text-red-300">登録できませんでした。メールアドレスが使用済みでないか、パスワードが12文字以上・72バイト以内で、確認欄と一致しているか確認してください。</p>
+  <% end %>
+  <%= form_with model: @user, url: signup_path, class: "grid gap-4" do |form| %>
+    <%= render "fields", form: form, signup: true %>
+    <%= form.submit "登録する", class: "min-h-11 cursor-pointer bg-lime-300 px-4 font-bold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4" %>
+  <% end %>
+</main>

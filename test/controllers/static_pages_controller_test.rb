@@ -18,7 +18,7 @@ class StaticPagesControllerTest < ActionDispatch::IntegrationTest
       assert_select "nav a[href='##{target}'] svg"
       assert_select "section##{target}"
     end
-    assert_select "section#saved", text: /まだ保存された種目はありません/
+    assert_select "section#saved", text: /保存済み種目を確認するにはログイン/
   end
 
   test "health endpoint responds successfully" do

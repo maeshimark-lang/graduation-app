@@ -1,0 +1,10 @@
+<main class="mx-auto max-w-md px-5 py-12">
+  <%= link_to "← トレ辞書へ", root_path, class: "inline-flex min-h-11 items-center text-lime-300 underline focus-visible:outline-2" %>
+  <h1 class="my-6 text-3xl font-black">ログイン</h1>
+  <% if alert.present? %><p role="alert" class="mb-4 text-red-300"><%= alert %></p><% end %>
+  <%= form_with url: login_path, class: "grid gap-4" do |form| %>
+    <%= render "accounts/fields", form: form, signup: false %>
+    <%= form.submit "ログイン", class: "min-h-11 cursor-pointer bg-lime-300 px-4 font-bold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4" %>
+  <% end %>
+  <%= link_to "アカウントを作成する", signup_path, class: "mt-4 inline-flex min-h-11 items-center text-lime-300 underline focus-visible:outline-2" %>
+</main>

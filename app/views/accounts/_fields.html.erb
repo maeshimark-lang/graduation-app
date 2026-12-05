@@ -1,0 +1,6 @@
+<% style = "mt-2 block min-h-11 w-full border border-zinc-500 bg-zinc-900 px-3 text-zinc-100 focus-visible:outline-2 focus-visible:outline-lime-300" %>
+<div><%= form.label :email, "メールアドレス", class: "text-sm font-bold" %><%= form.email_field :email, required: true, maxlength: 254, autocomplete: "email", class: style %></div>
+<div><%= form.label :password, signup ? "パスワード（12文字以上）" : "パスワード", class: "text-sm font-bold" %><%= form.password_field :password, required: true, minlength: signup ? 12 : nil, autocomplete: signup ? "new-password" : "current-password", class: style %></div>
+<% if signup %>
+  <div><%= form.label :password_confirmation, "パスワード確認", class: "text-sm font-bold" %><%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: style %></div>
+<% end %>

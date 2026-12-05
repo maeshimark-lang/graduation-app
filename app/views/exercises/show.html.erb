@@ -1,0 +1,14 @@
+<main class="mx-auto max-w-4xl px-5 py-12 md:px-10">
+  <%= link_to "← 種目一覧へ", root_path(anchor: "dictionary"), class: "inline-flex min-h-11 items-center text-lime-300 underline focus-visible:outline-2" %>
+  <p class="mt-6 font-bold text-lime-300"><%= @exercise.category %> / <%= @exercise.difficulty %></p>
+  <h1 class="mt-3 break-words text-3xl font-black md:text-5xl"><%= @exercise.name %></h1>
+  <%= render "static_pages/bookmark_button", exercise: @exercise, saved: @saved %>
+  <% @exercise.guide.each do |heading, entries| %>
+    <section class="mt-8 border border-white/15 bg-zinc-900 p-5">
+      <h2 class="text-xl font-bold"><%= heading %></h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5 leading-7 text-zinc-300">
+        <% entries.each do |entry| %><li><%= entry %></li><% end %>
+      </ul>
+    </section>
+  <% end %>
+</main>

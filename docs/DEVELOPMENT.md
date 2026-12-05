@@ -136,4 +136,8 @@ git push
 docker compose run --rm web bin/rails db:migrate db:seed
 ```
 
-`db:seed` は既存の保存を消さず、6種目を同じ識別子で更新します。解説の元データは `db/data/exercises.yml` です。保存済み種目はPostgreSQLに保存され、RailsのセッションCookieでブラウザごとに分離します。別端末との同期や既存のFigma試作からの移行はありません。Cookieを削除すると以前の一覧にはアクセスできません。
+`db:seed` は既存の保存を消さず、6種目を同じ識別子で更新します。解説の元データは `db/data/exercises.yml` です。
+
+## 種目検索とアカウント保存
+
+更新後に `docker compose build web` と `docker compose run --rm web bin/rails db:migrate db:seed` を実行してください。種目一覧・詳細は登録不要です。難易度はこの辞書での目安です。保存にはRails版のアカウント登録とログインが必要です。同じアプリ・DBに接続する端末で同じアカウントにログインすると、同じ一覧を確認できます。旧ブラウザ単位の保存データは消さずに残しますが、アカウントには引き継がれません。Figma試作のアカウントとは別です。

@@ -13,6 +13,6 @@ Exercise.transaction do
   YAML.safe_load_file(Rails.root.join("db/data/exercises.yml")).each do |entry|
     exercise = Exercise.find_or_initialize_by(slug: entry.fetch("slug"))
     guide = sections.map { |key, title| [ title, entry.fetch(key) ] }
-    exercise.update!(name: entry.fetch("name"), category: entry.fetch("category"), guide: guide)
+    exercise.update!(name: entry.fetch("name"), category: entry.fetch("category"), difficulty: entry.fetch("difficulty"), guide: guide)
   end
 end
