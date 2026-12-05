@@ -141,3 +141,15 @@ docker compose run --rm web bin/rails db:migrate db:seed
 ## 種目検索とアカウント保存
 
 更新後に `docker compose build web` と `docker compose run --rm web bin/rails db:migrate db:seed` を実行してください。種目一覧・詳細は登録不要です。難易度はこの辞書での目安です。保存にはRails版のアカウント登録とログインが必要です。同じアプリ・DBに接続する端末で同じアカウントにログインすると、同じ一覧を確認できます。旧ブラウザ単位の保存データは消さずに残しますが、アカウントには引き継がれません。Figma試作のアカウントとは別です。
+
+## RSpec・FactoryBot・カバレッジ・N+1検知
+
+```bash
+docker compose build web
+docker compose run --rm -e RAILS_ENV=test web bin/rails db:prepare tailwindcss:build
+docker compose run --rm web bundle exec rspec
+```
+
+`spec/factories/users.rb` のユーザーFactoryは、RSpecで `build(:user)`、`create(:user)` として使えます。実行後は `coverage/index.html` をブラウザで開くと、Railsコードの行・分岐カバレッジと未実行箇所を確認できます。`coverage/` はGit管理外で、この結果にMinitestの実行分は含まれません。
+
+Bulletは開発環境の `log/bullet.log` とRailsログにN+1等を記録し、テスト環境では検知するとテストを失敗させます。種目一覧・検索・複数件の保存済みをリクエストスペックで確認します。保存済みは `Bookmark.for_display` の `includes(:exercise)` で先読みしています。既存のMinitestも `bin/rails test` で実行できます。

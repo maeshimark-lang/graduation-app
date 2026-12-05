@@ -34,6 +34,8 @@ gem "bootsnap", require: false
 gem "image_processing", "~> 2.2"
 
 group :development, :test do
+  gem "factory_bot_rails"
+  gem "bullet"
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
 
@@ -53,6 +55,8 @@ group :development do
 end
 
 group :test do
+  gem "rspec-rails", "~> 8.0"
+  gem "simplecov", "~> 1.3", require: false
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"

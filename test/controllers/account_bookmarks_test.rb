@@ -3,7 +3,7 @@ require "test_helper"
 class AccountBookmarksTest < ActionDispatch::IntegrationTest
   test "bookmarks require login, persist across sessions and isolate accounts" do
     password = "test-password-123"
-    exercise = Exercise.create!(slug: "plank", name: "プランク", category: "体幹", guide: [ [ "効く部位", [ "腹直筋" ] ] ])
+    exercise = Exercise.create!(slug: "test-bookmark-plank", name: "プランク", category: "体幹", guide: [ [ "効く部位", [ "腹直筋" ] ] ])
     path = exercise_bookmark_path(exercise)
     get root_path
     assert_select "a[href='#{login_path}']", text: "ログインして保存"
