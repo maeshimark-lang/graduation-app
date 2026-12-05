@@ -45,9 +45,9 @@
     <h2 id="dictionary-title" class="mt-4 text-3xl font-black">種目を探す</h2>
     <%= form_with url: root_path(anchor: "dictionary"), method: :get, class: "mt-6 grid gap-4 md:grid-cols-3", data: { turbo: false } do |form| %>
       <% field_style = "block min-h-11 w-full border border-zinc-500 bg-zinc-900 px-3 text-zinc-100 focus-visible:outline-2 focus-visible:outline-lime-300" %>
-      <div><%= form.label :q, "種目名・筋肉名", class: "mb-2 block text-sm font-bold" %><%= form.search_field :q, value: @query, maxlength: 100, placeholder: "例：大胸筋", class: field_style %></div>
-      <div><%= form.label :category, "部位", class: "mb-2 block text-sm font-bold" %><%= form.select :category, options_for_select(@categories, @category), { include_blank: "すべての部位" }, class: field_style %></div>
-      <div><%= form.label :difficulty, "難易度", class: "mb-2 block text-sm font-bold" %><%= form.select :difficulty, options_for_select(Exercise::DIFFICULTIES, @difficulty), { include_blank: "すべての難易度" }, class: field_style %></div>
+      <div><%= form.label :q, "種目名・筋肉名", class: "mb-2 block text-sm font-bold" %><%= form.search_field :q, value: @catalog.query, maxlength: 100, placeholder: "例：大胸筋", class: field_style %></div>
+      <div><%= form.label :category, "部位", class: "mb-2 block text-sm font-bold" %><%= form.select :category, options_for_select(@catalog.categories, @catalog.category), { include_blank: "すべての部位" }, class: field_style %></div>
+      <div><%= form.label :difficulty, "難易度", class: "mb-2 block text-sm font-bold" %><%= form.select :difficulty, options_for_select(Exercise::DIFFICULTIES, @catalog.difficulty), { include_blank: "すべての難易度" }, class: field_style %></div>
       <div class="flex flex-wrap items-center gap-4 md:col-span-3">
         <%= form.submit "検索する", class: "min-h-11 cursor-pointer bg-lime-300 px-5 text-sm font-bold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4" %>
         <%= link_to "条件をリセット", root_path(anchor: "dictionary"), class: "inline-flex min-h-11 items-center text-sm font-bold underline focus-visible:outline-2" %>
