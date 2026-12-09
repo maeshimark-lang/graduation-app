@@ -11,6 +11,10 @@ class ExerciseCatalog
     Exercise.distinct.order(:category).pluck(:category).flat_map { |name| name.split("・") }.uniq
   end
 
+  def suggestions
+    Exercise.order(:name).pluck(:name)
+  end
+
   def results
     exercises = Exercise.order(:id)
     if query.present?
