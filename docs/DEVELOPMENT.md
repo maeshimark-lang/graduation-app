@@ -153,3 +153,9 @@ docker compose run --rm web bundle exec rspec
 `spec/factories/users.rb` のユーザーFactoryは、RSpecで `build(:user)`、`create(:user)` として使えます。実行後は `coverage/index.html` をブラウザで開くと、Railsコードの行・分岐カバレッジと未実行箇所を確認できます。`coverage/` はGit管理外で、この結果にMinitestの実行分は含まれません。
 
 Bulletは開発環境の `log/bullet.log` とRailsログにN+1等を記録し、テスト環境では検知するとテストを失敗させます。種目一覧・検索・複数件の保存済みをリクエストスペックで確認します。保存済みは `Bookmark.for_display` の `includes(:exercise)` で先読みしています。既存のMinitestも `bin/rails test` で実行できます。
+
+## GitHub Actions・公開ページ
+
+`.github/workflows/ci.yml` はmainへのpushとPull Requestで、RSpec、Minitest、Tailwindビルド、RuboCop、Brakeman、依存関係監査を実行します。RSpecのカバレッジレポートはActionsのArtifactsから取得できます。
+
+公開URLは https://graduation-app-1.onrender.com です。OGPはトップページの写真を使用する静的設定です。利用規約は `/terms`、プライバシーポリシーは `/privacy` からログインせずに確認できます。

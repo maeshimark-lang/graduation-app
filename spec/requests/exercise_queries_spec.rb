@@ -40,6 +40,6 @@ RSpec.describe "Exercise catalog queries", type: :request do
 
     expect(response).to have_http_status(:ok)
     expect(document.css("#saved li a").map(&:text)).to contain_exactly(chest.name, legs.name, back.name)
-    expect(exercise_queries.size).to eq(3) # 部位候補・種目一覧・保存済み種目の先読み
+    expect(exercise_queries.size).to eq(4) # 部位候補・検索候補・種目一覧・保存済み種目の先読み
   end
 end

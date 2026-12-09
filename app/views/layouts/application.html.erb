@@ -3,7 +3,18 @@
   <head>
     <title><%= content_for(:title) || "トレ辞書 | 鍛えるを、理解する。" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="鍛えたい部位から、理由に納得して今日のトレーニングを選ぶエクササイズ辞典。">
+    <% description = "鍛えたい部位から、理由に納得して今日のトレーニングを選ぶエクササイズ辞典。" %>
+    <meta name="description" content="<%= description %>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="トレ辞書">
+    <meta property="og:title" content="トレ辞書 | 鍛えるを、理解する。">
+    <meta property="og:description" content="<%= description %>">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta property="og:image" content="<%= URI.join(request.base_url, "/images/training-hero.jpg") %>">
+    <meta property="og:image:width" content="1800">
+    <meta property="og:image:height" content="1200">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= yield :head %>
@@ -12,5 +23,6 @@
   </head>
   <body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased">
     <%= yield %>
+    <%= render "shared/footer" %>
   </body>
 </html>
