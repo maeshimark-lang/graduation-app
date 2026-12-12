@@ -4,6 +4,9 @@ Rails.application.routes.draw do
     resource :bookmark, only: [ :create, :destroy ]
   end
 
+  get "terms", to: "static_pages#terms"
+  get "privacy", to: "static_pages#privacy"
+
   get "login", to: "sessions#new"
   post "login", to: "sessions#create"
   delete "logout", to: "sessions#destroy"

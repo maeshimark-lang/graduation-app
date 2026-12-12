@@ -1,0 +1,10 @@
+<footer class="border-t border-white/15 px-5 py-8 text-sm text-zinc-400 md:px-10">
+  <div class="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <p>トレ辞書 — 知れば、トレーニングはもっと面白い。</p>
+    <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="フッターナビゲーション">
+      <%= link_to "使い方", root_path(anchor: "how-to-use"), class: "inline-flex min-h-11 items-center hover:text-lime-300 focus-visible:outline-2 focus-visible:outline-lime-300" %>
+      <%= link_to "利用規約", terms_path, class: "inline-flex min-h-11 items-center hover:text-lime-300 focus-visible:outline-2 focus-visible:outline-lime-300" %>
+      <%= link_to "プライバシーポリシー", privacy_path, class: "inline-flex min-h-11 items-center hover:text-lime-300 focus-visible:outline-2 focus-visible:outline-lime-300" %>
+    </nav>
+  </div>
+</footer>

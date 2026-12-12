@@ -260,10 +260,21 @@ https://www.figma.com/design/JAAfa6dG20BecdL0whGLYh/%E3%83%88%E3%83%AC%E8%BE%9E%
 # ER図
 https://gyazo.com/35dc1f49d92eb87666504fc2d72ab106
 
-## Rails版の開発環境
+## トレ辞書 Rails版
 
+- **公開URL:** https://graduation-app-1.onrender.com
 - Ruby on Rails / PostgreSQL / Tailwind CSS / ERB + Hotwire
 - [ローカル環境構築・VS Codeでの編集手順](docs/DEVELOPMENT.md)
 - [Renderへのデプロイ手順](docs/DEPLOYMENT.md)
 
-現在は環境構築とトップページまでです。種目検索・今日のメニュー・認証は今後の開発対象です。
+### 利用方法
+
+1. 登録なしで、種目名・筋肉名、部位、難易度を組み合わせて9種目を検索できます。
+2. 種目カードから詳細を開くと、効く部位・正しい動作・運動学・期待できる効果を確認できます。
+3. アカウント登録・ログイン後は、気になる種目を保存し、同じアカウントで別端末からも確認できます。
+
+運動中に痛みや異常を感じた場合は中止してください。掲載内容は一般的な情報であり、医療上の助言ではありません。
+
+### 品質管理
+
+RSpec、Minitest、FactoryBot、SimpleCov、Bullet、RuboCop、Brakemanを使用しています。GitHub Actionsではテスト・Lint・セキュリティ検査を実行します。
