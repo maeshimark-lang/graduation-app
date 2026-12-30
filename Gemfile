@@ -56,7 +56,7 @@ end
 
 group :test do
   gem "rspec-rails", "~> 8.0"
-  gem "simplecov", "~> 1.3", require: false
+  gem "simplecov", "~> 1.4", require: false
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
